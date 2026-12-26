@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { InstagramIcon, LinkedInIcon, YouTubeIcon, FacebookIcon, XIcon } from '@/components/shared/Icons';
@@ -186,7 +187,7 @@ export default function Footer({ onInternalLinkClick }: FooterProps = {}) {
 
   const handleSocialClick = (platform: string, linkUrl: string, linkText: string) => {
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         'event': 'social_click',
         'platform': platform,
         'link_url': linkUrl,

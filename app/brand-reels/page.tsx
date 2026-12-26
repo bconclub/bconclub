@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useEffect, useRef } from 'react';
 import { getMergedUTMParams } from '@/lib/tracking/utm';
 import { WEEKEND_DEALS, type Deal } from '@/lib/payments/deals';
@@ -228,7 +229,7 @@ interface Lead {
 }
 
 const pushEvent = (data: Record<string, unknown>) => {
-  if (typeof window !== 'undefined' && (window as any).dataLayer) (window as any).dataLayer.push(data);
+  if (typeof window !== 'undefined' && (window as any).dataLayer) trackEvent(data);
 };
 
 const submitToPROXe = async (data: Lead, source: string) => {

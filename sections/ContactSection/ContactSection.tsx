@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -193,7 +194,7 @@ export default function ContactSection({ onInternalLinkClick }: ContactSectionPr
         gtmData.estimatedMaxPrice = formData.estimatedMaxPrice;
       }
 
-      (window as any).dataLayer.push(gtmData);
+      trackEvent(gtmData);
     }
     
     // Wait 200ms then redirect

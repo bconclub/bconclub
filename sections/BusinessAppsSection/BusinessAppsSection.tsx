@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import './BusinessAppsSection.css';
@@ -200,7 +201,7 @@ export default function BusinessAppsSection({ onCaseStudyClick }: BusinessAppsSe
   const handleGetQuote = () => {
     // Track quote button click
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         'event': 'pricing_quote_button_clicked',
         'source': 'business_apps_section'
       });

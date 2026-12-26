@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -49,7 +50,7 @@ function PaymentStatus() {
     const value = deal ? deal.amountPaise / 100 : undefined;
     const w = window as any;
     w.fbq?.('track', 'Purchase', { content_name: deal?.name || 'Weekend deal', value, currency: 'INR' });
-    w.dataLayer?.push({ event: 'purchase', deal: deal?.id || '', value, currency: 'INR', payment_id: paymentId });
+    trackEvent({ event: 'purchase', deal: deal?.id || '', value, currency: 'INR', payment_id: paymentId });
   }, [paid, paymentId, deal]);
 
   return (

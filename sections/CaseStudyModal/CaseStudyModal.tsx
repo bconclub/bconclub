@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Image from 'next/image';
@@ -64,7 +65,7 @@ export default function CaseStudyModal({ workItem, isOpen, onClose }: CaseStudyM
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       if (workItem && typeof window !== 'undefined' && (window as any).dataLayer) {
-        (window as any).dataLayer.push({
+        trackEvent({
           event: 'case_study_viewed',
           client_name: workItem.client_name,
           project_title: workItem.project_title,

@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useRef, useEffect } from 'react';
 import { getMergedUTMParams } from '@/lib/tracking/utm';
 import './page.css';
@@ -223,7 +224,7 @@ export default function AILeadMachinePage() {
   const playVsl = () => {
     setVslPlaying(true);
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({ event: 'vsl_play', page: 'lead-machine' });
+      trackEvent({ event: 'vsl_play', page: 'lead-machine' });
     }
     setTimeout(() => vslRef.current?.play().catch(() => {}), 50);
   };
@@ -305,7 +306,7 @@ export default function AILeadMachinePage() {
 
     // GTM tracking
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         event: 'web_lead',
         formType: 'AI Lead Machine',
         service: 'ai-lead-machine',
@@ -363,7 +364,7 @@ export default function AILeadMachinePage() {
     setCbErr('');
 
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         event: 'web_lead',
         formType: 'AI Lead Machine Callback',
         service: 'ai-lead-machine',

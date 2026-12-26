@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { calculatePricing, PricingQuote } from '@/lib/pricing/pricingCalculator';
@@ -27,7 +28,7 @@ export default function PricingQuoteComponent({ onStartBuild }: PricingQuoteProp
   // Track quote started
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         'event': 'pricing_quote_started'
       });
     }
@@ -75,7 +76,7 @@ export default function PricingQuoteComponent({ onStartBuild }: PricingQuoteProp
         
         // Track quote completed
         if ((window as any).dataLayer) {
-          (window as any).dataLayer.push({
+          trackEvent({
             'event': 'pricing_quote_completed',
             'industry': selectedIndustry,
             'appType': appType,
@@ -113,7 +114,7 @@ export default function PricingQuoteComponent({ onStartBuild }: PricingQuoteProp
 
     // Track build started
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         'event': 'pricing_quote_build_started',
         'industry': quote.industry,
         'appType': quote.appType,

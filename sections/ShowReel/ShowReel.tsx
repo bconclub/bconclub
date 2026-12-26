@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 // Image will be loaded from public folder
@@ -16,7 +17,7 @@ export default function ShowReel() {
     setIsModalOpen(true);
     document.body.style.overflow = 'hidden';
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({ event: 'showreel_opened' });
+      trackEvent({ event: 'showreel_opened' });
     }
   };
 

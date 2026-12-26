@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Script from 'next/script';
@@ -142,7 +143,7 @@ export default function ProxeWidget() {
 
   const handleWhatsAppClick = () => {
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({ event: 'whatsapp_click', source: 'floating_widget', page: pathname });
+      trackEvent({ event: 'whatsapp_click', source: 'floating_widget', page: pathname });
     }
   };
 

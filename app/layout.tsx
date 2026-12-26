@@ -116,6 +116,8 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-4VCRN5SNVT');
+            // lib/tracking/track.ts sends site events through this.
+            window.gtag = gtag;
           `}
         </Script>
         {/* Microsoft Clarity - Loads in head */}

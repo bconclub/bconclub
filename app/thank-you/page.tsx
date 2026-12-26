@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from '@/lib/tracking/track';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -35,7 +36,7 @@ function ThankYouContent() {
     }
     // GTM — lead_conversion
     if ((window as any).dataLayer) {
-      (window as any).dataLayer.push({
+      trackEvent({
         event: 'lead_conversion',
         service: service || '',
         formType: 'contact',
@@ -79,7 +80,7 @@ function ThankYouContent() {
     setIsCalling(true);
     
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({ event: 'call_click', source: 'thank_you', service });
+      trackEvent({ event: 'call_click', source: 'thank_you', service });
     }
 
     try {
@@ -116,7 +117,7 @@ function ThankYouContent() {
     }
     setHasWhatsAppClicked(true);
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
-      (window as any).dataLayer.push({ event: 'whatsapp_click', source: 'thank_you', service });
+      trackEvent({ event: 'whatsapp_click', source: 'thank_you', service });
     }
   };
   
